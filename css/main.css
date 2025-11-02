@@ -1,0 +1,1100 @@
+/* =========================================================
+  ESTRUCTURA GENERAL DEL CSS
+  Este archivo contiene todos los estilos de la web de Violeta Yoga.
+  Incluye  header, hero, sobre mí, frase,
+  clases, FAQ, testimonios, contacto, footer y responsive.
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+  ESTILO GENERAL DEL BODY
+  Define tipografía principal, color de texto y line-height para toda la web.
+========================================================= */
+body {
+    font-family: 'Oswald', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Scroll suave en toda la web */
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================================================
+  BLOQUE: HEADER
+  Funcionalidad: Mantener menú fijo con logo y navegación visible
+  Inicio del bloque
+========================================================= */
+.web-header {
+    position: fixed;
+    /* Header siempre visible al hacer scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    /* Transparencia suave */
+    backdrop-filter: blur(10px);
+    /* Efecto blur del fondo */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    /* línea sutil debajo */
+    z-index: 1000;
+    /* Se mantiene por encima de otros elementos */
+}
+
+/* Contenedor interno del header */
+.web-header>div {
+    max-width: 1100px;
+    /* Limita ancho para centrar contenido */
+    margin: 0 auto;
+    padding: 5px 20px;
+    display: flex;
+    justify-content: space-between;
+    /* Logo a la izquierda, nav a la derecha */
+    align-items: center;
+}
+
+/* Logo */
+.web-header img {
+    height: 150px;
+    /* Mantiene tamaño consistente */
+    width: auto;
+    /* Conserva proporciones */
+}
+
+/* Navegación principal */
+nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    /* Centra el menú horizontalmente */
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    /* Separación entre enlaces */
+    list-style: none;
+    /* Quita los bullets */
+    margin: 0;
+    padding: 0;
+}
+
+nav ul a {
+    position: relative;
+    /* Necesario para pseudo-elementos de subrayado */
+    text-decoration: none;
+    color: #26422a;
+    /* Color principal de los enlaces */
+    font-weight: 600;
+    padding-bottom: 5px;
+    /* Espacio para subrayado animado */
+    transition: color 0.3s;
+    /* Transición suave de color */
+}
+
+/* Subrayado animado */
+nav ul a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #5D372A;
+    border-radius: 2px;
+    transition: color 0.35s ease;
+    transform: translateX(-50%);
+}
+
+nav ul a:hover {
+    color: #5D372A;
+    /* Cambia color al pasar el mouse */
+}
+
+nav ul a:hover::after {
+    width: 100%;
+    /* Subrayado se expande completamente al hover */
+}
+
+/* =========================================================
+  BLOQUE: HERO
+  Funcionalidad: Banner principal con imagen de fondo, overlay y CTA
+========================================================= */
+.hero {
+    position: relative;
+    height: 100vh;
+    /* Ocupa toda la pantalla */
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    /* Contenido alineado a la derecha */
+    overflow: hidden;
+    /* Evita que elementos desborden */
+    padding-right: 10%;
+    /* Separación del borde derecho */
+}
+
+/* Imagen de fondo */
+.hero-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Cubre toda la sección */
+    z-index: 0;
+    /* Detrás del contenido y overlay */
+}
+
+/* Overlay semi-transparente para mejorar contraste */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Oscurece imagen */
+    z-index: 1;
+}
+
+/* Contenido textual */
+.hero-content {
+    position: relative;
+    max-width: 500px;
+    /* Para mejor legibilidad */
+    z-index: 2;
+    /* Encima del overlay */
+    color: #fff;
+    text-align: left;
+}
+
+.hero-content h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+    font-family: 'Roboto Slab', serif;
+}
+
+.hero-content p {
+    font-size: 25px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+/* Botón CTA */
+.boton-cta {
+    display: inline-block;
+    padding: 15px 35px;
+    background-color: #26422a;
+    color: #fdfaf6;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 20px;
+}
+
+.boton-cta:hover {
+    background-color: #fdfaf6;
+    color: #26422a;
+    border: 2px solid #26422a;
+    /* Efecto inversión de colores al hover */
+}
+
+/* =========================================================
+  BLOQUE: SOBRE MÍ
+  Funcionalidad: Presenta la instructora y video 
+========================================================= */
+.sobre-mi {
+    padding: 60px 20px;
+    background: #fdfaf6;
+    /* Fondo claro para contraste */
+}
+
+.sobre-mi-contenido {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    /* Separación entre texto y video */
+}
+
+.sobre-mi h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    font-family: 'Roboto Slab', serif;
+}
+
+.sobre-mi-texto {
+    flex: 1;
+    /* Ocupa espacio disponible */
+}
+
+.sobre-mi p {
+    margin-bottom: 20px;
+    /* Espacio entre párrafos */
+}
+
+.sobre-mi-video {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.sobre-mi-video video {
+    width: 100%;
+    max-width: 300px;
+    /* Tamaño máximo del video */
+    aspect-ratio: 9 / 16;
+    /* Mantiene proporción vertical */
+}
+
+.sobre-mi .btn-cta {
+    display: inline-block;
+    padding: 15px 35px;
+    background: #fdfaf6;
+    color: #26422a;
+    border: 2px solid #26422a;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+}
+
+.sobre-mi .btn-cta:hover {
+    background-color: #26422a;
+    color: #fdfaf6;
+}
+
+/* =========================================================
+  BLOQUE: FRASE MOVIL
+  Funcionalidad: Marquee animado de frase motivacional
+========================================================= */
+.frase-movil {
+    width: 100%;
+    overflow: hidden;
+    background-color: #26422a;
+    padding: 10px 0;
+    font-family: 'Roboto Slab', serif;
+}
+
+.marquee {
+    display: flex;
+    width: max-content;
+    animation: moverTexto 65s linear infinite;
+    /* Movimiento continuo y lento */
+}
+
+.marquee span {
+    white-space: nowrap;
+    color: #fdfaf6;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-right: 50px;
+    /* Espacio entre repeticiones */
+}
+
+@keyframes moverTexto {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+
+    /* Animacion */
+}
+
+/* =========================================================
+  BLOQUE: CLASES
+  Funcionalidad: Presenta las diferentes modalidades de yoga en tarjetas con efecto flip
+========================================================= */
+
+/* Contenedor general de la sección Clases */
+.clases {
+    padding: 80px 20px;
+    /* Espaciado interno de la sección */
+    background: #fdfaf6;
+    /* Fondo claro para contraste */
+    text-align: center;
+    /* Centra el título y contenido */
+}
+
+/* Contenedor interno para limitar ancho y centrar contenido */
+.clases-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Título de la sección Clases */
+.clases h2 {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #26422a;
+    font-family: 'Roboto Slab', serif;
+}
+
+/* Grid de tarjetas de clases */
+.clases-grid {
+    display: flex;
+    flex-wrap: wrap;
+    /* Permite varias filas si no caben en una */
+    justify-content: center;
+    /* Centra las tarjetas */
+    gap: 30px;
+    /* Espaciado entre tarjetas */
+}
+
+/* =========================================================
+  BLOQUE: Tarjeta de clase
+  Funcionalidad: Efecto flip con frente y reverso
+========================================================= */
+
+/* Tarjeta individual */
+.clase-card {
+    width: 100%;
+    max-width: 300px;
+    /* controla el ancho máximo */
+    aspect-ratio: 3 / 4;
+    /* mantiene proporción ancho:alto */
+    perspective: 1000px;
+    /* Perspectiva para efecto 3D */
+    margin: 0 auto;
+}
+
+/* Contenedor interno para flip */
+.clase-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    /* Suaviza el giro */
+    transform-style: preserve-3d;
+    /* Permite rotar en 3D */
+}
+
+/* Hover: voltear tarjeta + zoom */
+.clase-card:hover .clase-card-inner {
+    transform: rotateY(180deg) scale(1.05);
+}
+
+/* ---------------- Frente de la tarjeta ---------------- */
+
+/* Contenedor del frente */
+.clase-card-front {
+    position: absolute;
+    /* absoluto para que no afecte el layout */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    /* Oculta el reverso cuando se gira */
+    border-radius: 15px;
+    /* Bordes redondeados */
+    overflow: hidden;
+    /* Recorta la imagen para respetar bordes */
+}
+
+/* Imagen de la tarjeta */
+.clase-front-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Mantiene proporción y cubre todo el área */
+    display: block;
+}
+
+/* Información inferior del frente */
+.clase-front-info {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: #26422abb;
+    /* Fondo semi-transparente */
+    color: #fff;
+    padding: 10px 0;
+    text-align: center;
+}
+
+/* Estilos de texto dentro de info frontal */
+.clase-front-info h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.clase-front-info p {
+    margin: 2px 0 0;
+    font-size: 0.95rem;
+}
+
+/* ---------------- Reverso de la tarjeta ---------------- */
+.clase-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    /* Oculta frente al voltear */
+    transform: rotateY(180deg);
+    /* Posición inicial del reverso */
+    border-radius: 15px;
+    background-color: #26422a;
+    color: #fdfaf6;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Texto del reverso */
+.clase-card-back h3 {
+    margin: 5px 0;
+    font-size: 1.5rem;
+}
+
+.clase-card-back p {
+    font-size: 1rem;
+    margin: 5px 0;
+}
+
+/* Botón en reverso */
+.clase-card-back .btn-cta {
+    margin-top: 10px;
+    padding: 10px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    background-color: transparent;
+    border: #fdfaf6 2px solid;
+    color: #fdfaf6;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.clase-card-back .btn-cta:hover {
+    background-color: #fdfaf6;
+    color: #26422a;
+}
+
+/* =========================================================
+  BLOQUE: FAQS
+  Funcionalidad: Preguntas frecuentes con acordeón
+========================================================= */
+.faqs {
+    padding: 100px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faqs h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #26422a;
+    font-family: 'Roboto Slab', serif;
+
+}
+
+.faq-item {
+    border-bottom: 1px solid rgba(38, 66, 42, 0.2);
+    padding: 20px 0;
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    outline: none;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: left;
+    color: #26422a;
+    cursor: pointer;
+    position: relative;
+    padding-right: 30px;
+    transition: color 0.3s ease;
+}
+
+.faq-question::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #26422a;
+    transition: transform 0.3s ease, content 0.3s ease;
+}
+
+.faq-question.active::after {
+    content: "-";
+}
+
+.faq-question:hover {
+    color: #5D372A;
+}
+
+.faq-answer {
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+    color: #5D372A;
+    line-height: 1.6;
+    transition: height 0.4s ease, opacity 0.4s ease;
+}
+
+/* =========================================================
+  BLOQUE: TESTIMONIOS
+  Funcionalidad: Slider de opiniones de alumnos
+========================================================= */
+.testimonios {
+    padding: 80px 20px;
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    position: relative;
+}
+
+.fondo-testimonios {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    /* Fondo detrás de contenido */
+    opacity: 0.85;
+    /* Suaviza la imagen */
+}
+
+.testimonios h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: #26422a;
+    font-family: 'Roboto Slab', serif;
+
+}
+
+/* Contenedor del slider */
+.testimonios-slider {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #fdfaf672;
+    /* Fondo semi-transparente */
+    border-radius: 15px;
+    padding: 35px 25px;
+}
+
+.slides-wrapper {
+    display: flex;
+    transition: transform 0.5s ease;
+    /* Animación al cambiar slide */
+}
+
+.slide {
+    min-width: 100%;
+    /* Ocupa todo el ancho del contenedor */
+    text-align: center;
+    padding: 15px 10px;
+}
+
+.slide p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #333;
+    margin: 0 0 12px;
+}
+
+.autor {
+    font-weight: 600;
+    color: #26422a;
+}
+
+/* Flechas de navegación */
+.prev,
+.next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    font-size: 2rem;
+    color: #26422a;
+    cursor: pointer;
+    padding: 0 10px;
+    /* Espacio lateral para clic más cómodo */
+}
+
+.prev {
+    left: 10px;
+}
+
+.next {
+    right: 10px;
+}
+
+/* Indicadores de slide */
+.indicators {
+    display: flex;
+    justify-content: center;
+}
+
+.indicators span {
+    width: 10px;
+    height: 10px;
+    background: rgba(38, 66, 42, 0.3);
+    margin: 0 5px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.indicators span.active {
+    background: #26422a;
+}
+
+/* =========================================================
+  BLOQUE: CONTACTO
+  Funcionalidad: Formulario de contacto con inputs y botón CTA
+========================================================= */
+.contacto {
+    background: #fdfaf6;
+    padding: 80px 20px;
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    color: #26422a;
+}
+
+.contacto-inner {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.contacto h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    font-family: 'Roboto Slab', serif;
+
+}
+
+.contacto p {
+    font-size: 1rem;
+    margin-bottom: 40px;
+    color: #5d372a;
+}
+
+/* Formulario */
+.contacto-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* Separación entre campos */
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #26422a;
+}
+
+/* Inputs y textarea */
+input,
+textarea {
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    background-color: #fff;
+    color: #333;
+    font-family: 'Oswald', sans-serif;
+}
+
+input[type="file"] {
+    border: none;
+    background-color: transparent;
+    color: #26422a;
+    font-size: 0.95rem;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #26422a;
+    box-shadow: 0 0 5px rgba(38, 66, 42, 0.2);
+    /* Destaca campo activo */
+}
+
+textarea {
+    resize: none;
+}
+
+/* Botón CTA */
+.btn-cta {
+    align-self: center;
+    background-color: #26422a;
+    color: #fdfaf6;
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-cta:hover {
+    background: #fdfaf6;
+    color: #26422a;
+    border: 2px solid #26422a;
+}
+
+/* =========================================================
+  BLOQUE: FOOTER
+  Funcionalidad: Información de contacto, redes sociales y copyright
+========================================================= */
+
+/* Contenedor principal del footer */
+.footer {
+    background-color: #5D372A;
+    color: #fdfaf6;
+    text-align: center;
+    padding: 40px 20px;
+    font-family: 'Roboto Slab', serif;
+}
+
+/* Redes sociales */
+.footer-social {
+    margin-bottom: 20px;
+}
+
+.footer-social a {
+    display: inline-block;
+    /* necesario para transform */
+    margin: 0 10px;
+    transition: transform 0.3s ease;
+}
+
+.footer-social a img.social-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.footer-social a:hover img.social-icon {
+    transform: scale(1.15);
+    /* Efecto zoom al hover */
+}
+
+/* Links del footer */
+.footer-links {
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    display: inline-block;
+    /* necesario para transform */
+    color: #fdfaf6;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: 500;
+    transition: transform 0.3s ease;
+}
+
+.footer-links a:hover {
+    transform: scale(1.15);
+    /* Efecto zoom al pasar el mouse */
+}
+
+/* Copyright */
+.footer-copy {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    /* Hacerlo un poco transparente */
+}
+
+/* =========================================================
+  BLOQUE: RESPONSIVE
+  Funcionalidad: Ajusta layout, tamaños y visibilidad según ancho de pantalla
+========================================================= */
+
+/* ===================== TABLETS GRANDES ===================== */
+/* max-width: 1024px */
+@media (max-width: 1024px) {
+
+    /* Header */
+    .web-header img {
+        height: 80px;
+    }
+
+    /* Hero */
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+    }
+
+    /* Sobre mí */
+    .sobre-mi-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .sobre-mi-video video {
+        width: 100%;
+        max-width: 600px;
+    }
+
+    /* Clases */
+    .clases-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* ===================== TABLETS PEQUEÑAS / MOVILES GRANDES ===================== */
+/* max-width: 768px */
+@media (max-width: 768px) {
+
+    /* Header */
+    .web-header>div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 20px;
+        position: relative;
+    }
+
+    nav {
+        display: block;
+        /* Mantener el contenedor nav visible */
+    }
+
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 25px;
+        height: 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    .hamburger span {
+        width: 100%;
+        height: 3px;
+        background: #333;
+        border-radius: 2px;
+    }
+
+    #navList {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: white;
+        border-radius: 10px;
+        padding: 15px 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        gap: 15px;
+        z-index: 1000;
+    }
+
+    #navList.active {
+        display: flex;
+    }
+
+
+    /* Hero */
+    .hero {
+        justify-content: right;
+        padding-right: 5%;
+    }
+
+    .hero-content {
+        max-width: 80%;
+        text-align: right;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .boton-cta {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    /* Sobre mí */
+    .sobre-mi-contenido {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .sobre-mi-texto {
+        text-align: center;
+    }
+
+    .sobre-mi-texto p {
+        font-size: 0.95rem;
+        max-width: 90%;
+        margin: 0 auto 15px;
+    }
+
+    .sobre-mi-video video {
+        width: 90%;
+        max-width: 400px;
+    }
+
+    /* Clases */
+    .clases-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .clase-card img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Testimonios */
+    .testimonios h2 {
+        font-size: 1.8rem;
+    }
+
+    .slide p {
+        font-size: 1rem;
+    }
+
+    /* Contacto */
+    .contacto-inner {
+        padding: 20px;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+    /* Marquee móvil */
+    .marquee span {
+        font-size: 0.9rem;
+    }
+}
+
+/* ===================== MOVILES PEQUEÑOS ===================== */
+/* max-width: 480px */
+@media (max-width: 480px) {
+
+    /* Header */
+    .web-header img {
+        height: 60px;
+    }
+
+    /* Hero */
+    .hero-content h1 {
+        font-size: 1.6rem;
+    }
+
+    .hero-content p {
+        font-size: 0.9rem;
+    }
+
+    /* Sobre mí */
+    .sobre-mi h2 {
+        font-size: 1.5rem;
+    }
+
+    .sobre-mi-video video {
+        max-width: 50%;
+    }
+
+    /* Clases */
+    .clase-info h3 {
+        font-size: 1.2rem;
+    }
+
+    /* Contacto */
+    .btn-cta {
+        width: 100%;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 25px 10px;
+    }
+
+    .footer-social {
+        margin-bottom: 10px;
+    }
+
+    .footer-social a {
+        margin: 0 6px;
+    }
+
+    .social-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .footer-links a {
+        display: block;
+        font-size: 0.9rem;
+        margin: 3px 0;
+    }
+
+    .footer-copy {
+        font-size: 0.75rem;
+        line-height: 1.4;
+    }
+
+    /* Formulario móvil */
+    .form-row {
+        flex-direction: column;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+}

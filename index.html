@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset='utf-8'>
+  <title>DW</title>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <link rel='stylesheet' type='text/css' href='css/main.css'>
+  <script src='js/main.js' defer></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<!-- =========================================================
+  Este archivo HTML contiene la estructura principal de la web de
+  de Violeta Yoga, con secciones: header, hero, sobre mí,
+  frase, clases, FAQs, testimonios, contacto y footer.
+========================================================= -->
+
+<body>
+  <!-- =========================================================
+  HEADER
+    Funcionalidad: Contiene logo, navegación y botón de contacto.
+    Inicio del header.
+  ========================================================= -->
+  <header class="web-header">
+    <div class="header-inner">
+      <!-- Logo: enlace al inicio de la página -->
+      <a href="#inicio" title="Ir a la sección de inicio">
+        <img src="images/LogoVioleDadoneYoga.svg" alt="Logo de Violeta*Yoga" loading="lazy">
+      </a>
+
+      <!-- Botón hamburguesa (menú móvil) -->
+      <button class="hamburger" aria-label="Abrir menú" title="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navegación principal -->
+      <nav id="nav">
+        <ul id="navList">
+          <li><a href="#inicio" title="Ir a la sección de inicio">Inicio</a></li>
+          <li><a href="#sobre-mi" title="Ir a la sección de sobre mi">Sobre mí</a></li>
+          <li><a href="#clases" title="Ir a la sección de clases">Clases</a></li>
+          <li><a href="#testimonios" title="Ir a la sección de testimonios">Testimonios</a></li>
+          <li><a href="#contacto" title="Ir a la sección de contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- FIN BLOQUE HEADER -->
+
+  <!-- =========================================================
+    BLOQUE: HERO
+    Funcionalidad: Banner principal con mensaje y botón de reserva.
+  ========================================================= -->
+  <section id="inicio" class="hero">
+    <!-- Imagen de fondo -->
+    <picture>
+      <source srcset="images/WebBanner.webp" type="image/webp">
+      <source srcset="images/WebBanner.jpg" type="image/jpeg">
+      <img src="images/WebBanner.jpg" alt="Banner de Yoga" class="hero-img" loading="lazy">
+    </picture>
+
+    <!-- Overlay para contraste del texto -->
+    <div class="hero-overlay"></div>
+
+    <!-- Contenido textual principal -->
+    <div class="hero-content">
+      <h1> Una práctica viva</h1>
+      <p>Yoga con energía, enfoque consciente y contemporáneo.</p>
+      <p>Movimiento, respiración y disfrute.</p>
+      <!-- Call to action que lleva a la sección contacto -->
+      <a href="#contacto" title="Ir a la sección de contacto" class="boton-cta">Reserva tu clase</a>
+    </div>
+  </section>
+  <!-- FIN BLOQUE HERO -->
+
+  <!-- =========================================================
+    BLOQUE: SOBRE MÍ
+    Funcionalidad: Presenta a la instructora, su historia y enfoque de clases.
+  ========================================================= -->
+  <section id="sobre-mi" class="sobre-mi">
+    <div class="container sobre-mi-contenido">
+
+      <!-- Texto descriptivo sobre la instructora -->
+      <div class="sobre-mi-texto">
+        <h2>Sobre mí</h2>
+        <p>
+          Hace unos años me crucé con el yoga por primera vez y, en cada clase, descubrí algo que me fascinaba: cómo
+          cada práctica podía ser un <strong>desafío y un disfrute</strong> al mismo tiempo. Me atrapó la forma en que
+          fuerza, respiración y flow se encuentran, sin presiones ni exigencias, invitándote a escuchar tu cuerpo y
+          respetar tus límites mientras lo llevás al siguiente nivel.
+        </p>
+        <p>
+          Hoy comparto clases de <strong>Ashtanga, Vinyasa y Acro Yoga</strong> con un enfoque contemporáneo: dinámicas,
+          con ritmo y energía, pensadas para que cada persona encuentre su propio espacio para moverse, desafiarse y
+          relajarse. Tomo lo mejor del yoga tradicional y lo adapto a cada cuerpo y estilo de vida, para que la práctica
+          sea auténtica y viva.
+        </p>
+        <p>
+          Desde Argentina, viviendo en Malta, me apasiona crear un espacio moderno y cálido donde cada clase tenga
+          <strong>flow, diversión y autenticidad.</strong> Que te deje con ganas de moverte, explorar y volver por más.
+        </p>
+        <a href="#contacto" title="Ir a la sección de contacto" class="btn-cta">Reserva tu clase</a>
+      </div>
+
+      <!-- Video de una práctica -->
+      <div class="sobre-mi-video"> <video controls>
+          <source src="videos/FlowVideo.mp4" type="video/mp4"> Tu navegador no soporta videos.
+        </video> </div>
+
+    </div>
+  </section>
+  <!-- FIN BLOQUE SOBRE MÍ -->
+
+  <!-- =========================================================
+    BLOQUE: FRASE MOTIVACIONAL
+    Funcionalidad: Marquee móvil con frase inspiradora repetida.
+  ========================================================= -->
+  <div class="frase-movil">
+    <div class="marquee">
+      <span>La postura de yoga que más evitas, es la que más necesitas • </span>
+      <span>La postura de yoga que más evitas, es la que más necesitas • </span>
+      <span>La postura de yoga que más evitas, es la que más necesitas • </span>
+      <span>La postura de yoga que más evitas, es la que más necesitas • </span>
+      <span>La postura de yoga que más evitas, es la que más necesitas • </span>
+    </div>
+  </div>
+  <!-- FIN BLOQUE FRASE MOTIVACIONAL -->
+
+  <!-- =========================================================
+    BLOQUE: CLASES
+    Funcionalidad: Presenta las clases disponibles con descripción y botón de reserva.
+  ========================================================= -->
+  <section id="clases" class="clases">
+    <div class="container clases-inner">
+      <h2>Clases</h2>
+      <div class="clases-grid">
+
+        <!-- BLOQUE CLASE: Ashtanga -->
+        <div class="clase-card">
+          <div class="clase-card-inner">
+            <!-- Frontal de la tarjeta con imagen y título -->
+            <div class="clase-card-front">
+              <picture>
+                <source srcset="images/Ashtanga.webp" type="image/webp">
+                <source srcset="images/Ashtanga.png" type="image/png">
+                <img src="images/Ashtanga.png" alt="Clase de Ashtanga" class="clase-front-img" loading="lazy">
+              </picture>
+              <div class="clase-front-info">
+                Ashtanga | 90 min
+              </div>
+            </div>
+            <!-- Reverso de la tarjeta con información detallada -->
+            <div class="clase-card-back">
+              <h3>Ashtanga</h3>
+              <p>90 min</p>
+              <p>Clase intensa y disciplinada que sincroniza la respiración Ujjayi con el movimiento, donde las posturas
+                se repiten en una secuencia fija y vigorosa.</p>
+              <a href="#contacto" title="Ir a la sección de contacto" class="btn-cta">Reservar</a>
+            </div>
+          </div>
+        </div>
+        <!-- FIN BLOQUE CLASE: Ashtanga -->
+
+        <!-- BLOQUE CLASE: Vinyasa -->
+        <div class="clase-card">
+          <div class="clase-card-inner">
+            <!-- Frontal de la tarjeta con imagen y título -->
+            <div class="clase-card-front">
+              <picture>
+                <source srcset="images/Vinyasa.webp" type="image/webp">
+                <source srcset="images/Vinyasa.png" type="image/png">
+                <img src="images/Vinyasa.png" alt="Clase de Vinyasa" class="clase-front-img" loading="lazy">
+              </picture>
+              <div class="clase-front-info">
+                Vinyasa | 60 min
+              </div>
+            </div>
+            <!-- Reverso de la tarjeta con información detallada -->
+            <div class="clase-card-back">
+              <h3>Vinyasa</h3>
+              <p>60 min</p>
+              <p>Clase dinámica y fluida que une la respiración con el movimiento, donde las posturas se enlazan en una
+                secuencia continua</p>
+              <a href="#contacto" title="Ir a la sección de contacto" class="btn-cta">Reservar</a>
+            </div>
+          </div>
+        </div>
+        <!-- FIN BLOQUE CLASE: Vinyasa -->
+
+        <!-- BLOQUE CLASE: AcroYoga -->
+        <div class="clase-card">
+          <div class="clase-card-inner">
+            <!-- Frontal de la tarjeta con imagen y título -->
+            <div class="clase-card-front">
+              <picture>
+                <source srcset="images/AcroYoga.webp" type="image/webp">
+                <source srcset="images/AcroYoga.png" type="image/png">
+                <img src="images/AcroYoga.png" alt="Clase de AcroYoga" class="clase-front-img" loading="lazy">
+              </picture>
+              <div class="clase-front-info">
+                AcroYoga | 60 min
+              </div>
+            </div>
+            <!-- Reverso de la tarjeta con información detallada -->
+            <div class="clase-card-back">
+              <h3>AcroYoga</h3>
+              <p>60 min</p>
+              <p>Clase dinámica y lúdica que combina elementos de yoga y acrobacia, donde se crean posturas elevadas en
+                pareja, cultivando confianza y comunicación.</p>
+              <a href="#contacto" title="Ir a la sección de contacto" class="btn-cta">Reservar</a>
+            </div>
+          </div>
+        </div>
+        <!-- FIN BLOQUE CLASE: AcroYoga -->
+
+      </div>
+    </div>
+  </section>
+  <!-- FIN BLOQUE CLASES -->
+
+  <!-- =========================================================
+    BLOQUE: FAQS
+    Funcionalidad: Contiene preguntas frecuentes y sus respuestas para guiar a los usuarios.
+  ========================================================= -->
+  <section class="faqs" id="faqs">
+    <h2>Preguntas Frecuentes</h2>
+
+    <!-- FAQ 1 -->
+    <div class="faq-item">
+      <button class="faq-question" title="Expandir pregunta 1">¿Necesito experiencia previa para tomar clases?</button>
+      <div class="faq-answer">
+        <p>No, las clases están pensadas para adaptarse a todos los niveles. Te acompaño para que puedas avanzar a tu
+          ritmo y disfrutar el proceso.</p>
+      </div>
+    </div>
+    <!-- FAQ 2 -->
+    <div class="faq-item">
+      <button class="faq-question" title="Expandir pregunta 2">¿Qué necesito para la práctica online?</button>
+      <div class="faq-answer">
+        <p>Solo un espacio cómodo, un mat y buena conexión a internet. Podés sumarte desde donde estés.</p>
+      </div>
+    </div>
+    <!-- FAQ 3 -->
+    <div class="faq-item">
+      <button class="faq-question" title="Expandir pregunta 3">¿Las clases son en español o en inglés?</button>
+      <div class="faq-answer">
+        <p>Las clases se dictan en español, pero también puedo ofrecer sesiones en inglés si lo necesitás.</p>
+      </div>
+    </div>
+    <!-- FAQ 4 -->
+    <div class="faq-item">
+      <button class="faq-question" title="Expandir pregunta 4">¿Hay límite de participantes por clase?</button>
+      <div class="faq-answer">
+        <p>Sí, para asegurar una buena experiencia, cada clase tiene un número máximo de participantes. Esto permite que
+          pueda guiar y corregir correctamente a todos.</p>
+      </div>
+    </div>
+  </section>
+  <!-- FIN BLOQUE FAQS -->
+
+  <!-- =========================================================
+    BLOQUE: TESTIMONIOS
+    Funcionalidad: Muestra opiniones de alumnos y su experiencia con las clases.
+  ========================================================= -->
+  <section class="testimonios" id="testimonios">
+    <!-- Imagen de fondo -->
+    <picture>
+      <source srcset="images/studio.webp" type="image/webp">
+      <source srcset="images/studio.jpg" type="image/jpeg">
+      <img src="images/studio.jpg" alt="Yoga Studio" class="fondo-testimonios" loading="lazy">
+    </picture>
+    <h2>Lo que dicen mis alumnos</h2>
+
+    <!-- Slider de testimonios -->
+    <div class="testimonios-slider">
+      <div class="slides-wrapper">
+        <div class="slide">
+          <p>“Increìble como mejore mi flexibilidad con 2 meses de pràctica.”</p>
+          <p class="autor">— Sofía Reyes.</p>
+        </div>
+        <div class="slide">
+          <p>“lo mejor de mis sabados son las tardes de AcroYoga, super divertidas.”</p>
+          <p class="autor">— Martu.</p>
+        </div>
+        <div class="slide">
+          <p>“Me gusta que las clases son dinamicas y los flows cambian cada dìa”</p>
+          <p class="autor">— Martín L.</p>
+        </div>
+        <div class="slide">
+          <p>“Empecé sin experiencia y me sentí acompañada desde el primer día. Las clases online son súper claras.”</p>
+          <p class="autor">— Paula.</p>
+        </div>
+      </div>
+
+      <!-- Botones de navegación -->
+      <button class="prev" aria-label="Anterior" title="Anterior">‹</button>
+      <button class="next" aria-label="Siguiente" title="Siguiente">›</button>
+
+      <!-- Indicadores de slider -->
+      <div class="indicators"></div>
+    </div>
+  </section>
+  <!-- FIN BLOQUE TESTIMONIOS -->
+
+  <!-- =========================================================
+    BLOQUE: CONTACTO
+    Funcionalidad: Formulario de contacto para reservas o consultas.
+  ========================================================= -->
+  <section id="contacto" class="contacto">
+    <div class="contacto-inner">
+      <h2>Contacto</h2>
+      <p>¿Tenés preguntas o querés reservar tu clase? Completá el formulario y me pondré en contacto con vos.</p>
+
+      <form action="enviar_formulario.php" method="post" enctype="multipart/form-data" class="contacto-form">
+
+        <!-- Nombre y Apellido al lado -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          </div>
+
+          <div class="form-group">
+            <label for="apellido">Apellido</label>
+            <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" required>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="Tu correo" required>
+        </div>
+
+        <!-- Archivo adjunto opcional -->
+        <div class="form-group">
+          <label for="archivo">Adjuntar archivo</label>
+          <input type="file" id="archivo" name="archivo" accept=".jpg, .png, .pdf">
+        </div>
+
+        <!-- Mensaje -->
+        <div class="form-group">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribí tu mensaje..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-cta" title="Enviar mensaje">Enviar mensaje</button>
+      </form>
+    </div>
+  </section>
+  <!-- FIN BLOQUE CONTACTO -->
+
+  <!-- =========================================================
+    BLOQUE: FOOTER
+    Funcionalidad: Contiene redes sociales, enlaces internos y copyright.
+  ========================================================= -->
+  <footer class="footer">
+    <div class="footer-content">
+
+      <!-- Redes sociales con iconos y enlaces -->
+      <div class="footer-social">
+        <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" title="Ir a Instagram"
+          aria-label="Instagram">
+          <img src="images/instagram.svg" alt="Instagram" class="social-icon" loading="lazy">
+        </a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" title="Ir a Youtube" aria-label="YouTube">
+          <img src="images/youtube.svg" alt="YouTube" class="social-icon" loading="lazy">
+        </a>
+        <a href="https://web.whatsapp.com/" target="_blank" rel="noreferrer" title="Ir a WhatsApp"
+          aria-label="WhatsApp">
+          <img src="images/whatsapp.svg" alt="WhatsApp" class="social-icon" loading="lazy">
+        </a>
+      </div>
+
+      <!-- Enlaces de navegación rápida -->
+      <div class="footer-links">
+        <a href="#inicio" title="Ir a la sección de Inicio">Inicio</a>
+        <a href="#clases" title="Ir a la sección de Clases">Clases</a>
+        <a href="#contacto" title="Ir a la sección de contacto">Contacto</a>
+      </div>
+
+      <!-- Derechos de autor -->
+      <p class="footer-copy">&copy; 2025 Violeta * Yoga. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+  <!-- FIN BLOQUE FOOTER -->
+
+</body>
+
+</html>
